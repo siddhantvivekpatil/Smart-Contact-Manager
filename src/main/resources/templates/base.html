@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html
+  class="dark"
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:fragment="parent(content,title,script)"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:replace="${title}">Base Page</title>
+
+    <!-- Flowbite CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+   <!-- sweetalert css  -->
+    <style>
+  .swal2-actions {
+    display: flex !important;
+    gap: 0.75rem;
+  }
+
+  .swal2-confirm {
+    background-color:  #dc2626 !important; /* red */
+    color: #ffffff !important;
+    padding: 0.6rem 1.5rem !important;
+    border-radius: 0.5rem !important;
+    font-weight: 500;
+  }
+
+  .swal2-cancel {
+    background-color: #6b7280 !important; /* gray */
+    color: #ffffff !important;
+    padding: 0.6rem 1.5rem !important;
+    border-radius: 0.5rem !important;
+    font-weight: 500;
+  }
+
+  /* prevent Tailwind hover override */
+  .swal2-confirm:hover,
+  .swal2-cancel:hover {
+    filter: brightness(1.1);
+  }
+</style>
+
+  </head>
+
+  <body class="bg-gray-50 dark:bg-gray-900">
+    <!-- user is logged in : navbar -->
+    <div th:if="${loggedInUser}">
+      <div th:replace="~{user/user_navbar ::user-navbar}"></div>
+    </div>
+
+    <!-- user is not logged in : navbar -->
+    <div th:unless="${loggedInUser}">
+      <div th:replace="~{navbar :: navbar}"></div>
+    </div>
+
+    <main class="pt-20">
+      <div th:replace="${content}"></div>
+    </main>
+
+    <!-- Flowbite JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script th:src="@{/js/script.js}"></script>
+    <th:block th:replace="${script}"></th:block>
+  </body>
+</html>

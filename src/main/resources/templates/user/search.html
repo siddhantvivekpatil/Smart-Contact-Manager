@@ -1,0 +1,259 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{base::parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Contacts</title>
+  </head>
+  <body>
+    <div id="content">
+      <!-- user is logged in : sidebar -->
+      <div th:if="${loggedInUser}">
+        <div th:replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <div class="sm:pl-[17rem] text-white text-center">
+        <h1 class="text-5xl text-gray-600 dark:text-gray-300">Search page</h1>
+        <p
+          th:text="${pageContact.totalElements}+' results found'"
+          class="text-gray-600 dark:text-gray-300"
+        ></p>
+
+        <div
+          class="contacts_container mr-4 bg-white dark:bg-gray-900 dark:text-gray-300 text-gray-600 mb-1"
+        >
+          <div th:replace="~{message :: messagebox}"></div>
+
+          <div>
+            <!-- form -->
+           <div>
+             <form
+              action=""
+              th:action="@{/user/contacts/search}"
+              th:object="${contactSearchForm}"
+            >
+              <div
+                class="bg-gray-50 dark:bg-gray-900 flex items-center justify-center flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 p-4"
+              >
+                <!-- select box -->
+                <div>
+                  <select
+                    th:field="*{field}"
+                    name="field"
+                    id="countries_disabled"
+                    class="block w-24 bg-gray-100 dark:bg-gray-800 rounded-s-xl border border-gray-300 dark:border-gray-700 text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-2.5 py-2 shadow-xs text-fg-disabled"
+                  >
+                    <option selected value="">Select Field</option>
+                    <option value="name">Name</option>
+                    <option value="phone">Phone</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+
+                <!-- search -->
+                <label for="input-group-1" class="sr-only">Search</label>
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
+                  >
+                    <svg
+                      class="w-4 h-4 text-body"
+                      aria-hidden="true"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+                      />
+                    </svg>
+                  </div>
+                  <input
+                    th:field="*{value}"
+                    type="text"
+                    id="input-group-1"
+                    class="block w-64 max-w-96 ps-9 pe-3 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-heading text-sm focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                    placeholder="Search"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="bg-black text-sm py-2 text-gray-200 pl-2 pr-3 rounded-e-xl hover:bg-gray-700 dark:hover:bg-gray-800"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+
+              <div class="bg-gray-50 dark:bg-gray-900">
+                  <button
+                    type="button"
+                    onclick="exportData()"
+                    class="bg-black dark:bg-green-700 text-sm py-2 text-gray-200 pl-2 pr-3 hover:bg-gray-700 dark:hover:bg-green-800"
+                  >
+                    Export
+                  </button>
+                </div>
+           </div>
+
+            
+
+            <table
+              id="contact-table"
+              th:if="${pageContact.totalElements>0}"
+              class="w-full text-sm text-left rtl:text-right text-body border border-2 border-gray-200 dark:border-gray-700"
+            >
+              <thead
+                class="text-sm text-body text-gray-300 bg-gray-800 dark:bg-gray-800 border-b border-t border-gray-800 dark:border-gray-700"
+              >
+                <tr>
+                  <th scope="col" class="px-6 py-3 font-medium">Name</th>
+                  <th scope="col" class="px-6 py-3 font-medium">Phone</th>
+                  <th scope="col" class="px-6 py-3 font-medium">Links</th>
+                  <th scope="col" class="px-6 py-3 font-medium">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  th:object="${c}"
+                  th:each="c : ${pageContact != null ? pageContact.content : {}}"
+                  class="bg-neutral-primary-soft border-b border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
+                >
+                  <th
+                    scope="row"
+                    class="flex items-center px-6 py-2 text-heading whitespace-nowrap"
+                  >
+                    <img
+                      class="w-10 h-10 rounded-full"
+                      th:src="@{*{picture}}"
+                      src="/docs/images/people/profile-picture-1.jpg"
+                      alt="Jese image"
+                    />
+                    <div class="ps-3">
+                      <div class="text-base font-semibold" th:text="*{name}">
+                        Neil
+                      </div>
+                      <div class="font-normal text-body" th:text="*{email}">
+                        neil.sims@flowbite.com
+                      </div>
+                    </div>
+                  </th>
+                  <td class="px-6 py-4">
+                    <i class="fa-solid fa-phone"></i>
+                    <span th:text="*{phoneNumber}"></span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center">
+                      <div th:if="*{favourite}" class="rounded-ful me-2">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                      </div>
+
+                      <div class="space-x-2">
+                        <a th:href="@{*{websiteLink}}" target="_blank"
+                          ><i class="fa-solid fa-earth-americas"></i
+                        ></a>
+
+                        <a th:href="@{*{linkedInLink}}" target="_blank"
+                          ><i class="fa-brands fa-linkedin"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="space-x-3">
+                      <button
+                        th:data-id="${c.id}"
+                        th:onclick="deleteContact(this.getAttribute('data-id'))"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+
+                      <a href=""><i class="fa-solid fa-pen"></i></a>
+
+                      <button
+                        th:data-id="${c.id}"
+                        onclick="loadContactdata(this.getAttribute('data-id'))"
+                      >
+                        <i class="fa-solid fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Pagination Component -->
+            <div
+              th:if="${pageContact.totalElements>0}"
+              class="pagination_container p-5 flex justify-center bg-gray-50 dark:bg-gray-900"
+            >
+              <nav aria-label="Page navigation example">
+                <ul class="flex -space-x-px text-sm">
+                  <li th:unless="${pageContact.first}">
+                    <a
+                      th:href="@{'/user/contacts/search?size='+${pageSize}+'&page='+${pageContact.number-1}+'&field='+${contactSearchForm.field}+'&value='+${contactSearchForm.value}}"
+                      class="flex items-center justify-center text-body bg-white dark:bg-gray-900 box-border border border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-heading font-medium rounded-s-lg text-sm px-3 h-9 focus:outline-none"
+                      >Previous</a
+                    >
+                  </li>
+
+                  <li
+                    th:each="index : ${#numbers.sequence(0,pageContact.totalPages-1)}"
+                  >
+                    <a
+                      th:href="@{'/user/contacts/search?size='+${pageSize}+'&page='+${index}+'&field='+${contactSearchForm.field}+'&value='+${contactSearchForm.value}}"
+                      th:classappend="${index==pageContact.number? 'bg-blue-100 dark:bg-blue-900':'bg-white dark:bg-gray-900'}"
+                      class="flex items-center justify-center text-body box-border border border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-heading font-medium text-sm w-9 h-9 focus:outline-none"
+                    >
+                      <span th:text="${index+1}"></span
+                    ></a>
+                  </li>
+
+                  <li th:unless="${pageContact.last}">
+                    <a
+                      th:href="@{'/user/contacts/search?size='+${pageSize}+'&page='+${pageContact.number+1}+'&field='+${contactSearchForm.field}+'&value='+${contactSearchForm.value}}"
+                      href="#"
+                      class="flex items-center justify-center text-body bg-white dark:bg-gray-900 box-border border border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-heading font-medium rounded-e-lg text-sm px-3 h-9 focus:outline-none"
+                      >Next</a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <h1
+              class="text-5xl bg-gray-50 dark:bg-gray-900"
+              th:if="${pageContact.totalElements<=0}"
+            >
+              No result found
+            </h1>
+          </div>
+        </div>
+        <div th:replace="~{user/contact_modals :: contact}"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@linways/table-to-excel@1.0.4/dist/tableToExcel.min.js"></script>
+    <script th:src="@{/js/contacts.js}"></script>
+
+    <th:block th:fragment="script">
+      <script>
+        function exportData() {
+          TableToExcel.convert(document.getElementById("contact-table"), {
+            name: "contacts.xlsx",
+            sheet: {
+              name: "Sheet 1",
+            },
+          });
+        }
+      </script>
+    </th:block>
+  </body>
+</html>

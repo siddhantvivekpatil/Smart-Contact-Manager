@@ -1,0 +1,87 @@
+<!-- Contact View Modal -->
+<div
+  th:fragment="contact"
+  id="view_contact_modal"
+  tabindex="-1"
+  aria-hidden="true"
+  class="hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-center w-full h-full"
+>
+  <div class=" w-full max-w-xl p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow">
+
+      <!-- HEADER -->
+      <div class="relative p-6 border-b dark:border-gray-600 text-center">
+
+        <!-- Profile -->
+        <div class="flex flex-col items-center space-y-2">
+          <img
+            id="contact_image"
+            onerror="this.src='https://static-00.iconduck.com/assets.00/profile-default-icon-2048x2045-u3j7s5nj.png'"
+            class="w-28 h-28 rounded-full"
+          />
+
+          <h3 id="contact_name" class="text-xl font-semibold text-gray-900 dark:text-white"></h3>
+          <p id="contact_email" class="text-gray-500 dark:text-gray-300"></p>
+          <p id="contact_phone" class="text-gray-500 dark:text-gray-300"></p>
+        </div>
+
+        <!-- Close -->
+        <button
+          onclick="closeContactModal()"
+          class="text-gray-600 dark:text-gray-300 absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded hover:bg-gray-200 dark:hover:bg-gray-600"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- BODY -->
+      <div class="p-6">
+        <table class="w-full text-sm text-gray-600 dark:text-gray-300">
+          <tbody class="divide-y dark:divide-gray-600">
+
+            <tr>
+              <td class="py-3"><i class="fa-solid fa-location-dot"></i></td>
+              <td class="py-3" id="contact_address"></td>
+            </tr>
+
+            <tr>
+              <td class="py-3"><i class="fa-solid fa-user"></i></td>
+              <td class="py-3" id="contact_about"></td>
+            </tr>
+
+            <tr>
+              <td class="py-3"><i class="fa-regular fa-heart"></i></td>
+              <td class="py-3" id="contact_favourite"></td>
+            </tr>
+
+            <tr>
+              <td class="py-3"><i class="fa-solid fa-earth-americas"></i></td>
+              <td class="py-3">
+                <a id="contact_website" class="text-blue-500" target="_blank"></a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="py-3"><i class="fa-brands fa-linkedin"></i></td>
+              <td class="py-3">
+                <a id="contact_linkedIn" class="text-blue-500" target="_blank"></a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="p-4 border-t  dark:border-gray-600 text-center">
+        <button
+          onclick="closeContactModal()"
+          class="px-4 py-2  bg-gray-600 dark:bg-gray-600 rounded text-gray-200 dark:text-gray-200 hover:bg-gray-500 dark:hover:bg-gray-500"
+        >
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

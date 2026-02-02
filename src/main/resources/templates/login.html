@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base::parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoginPage</title>
+  </head>
+  <body>
+    <div id="content">
+      <div class="grid grid-cols-12">
+        <div class="col-span-4 md:col-span-2 lg:col-span-3 xl:col-span-4"></div>
+        <div class="col-span-12 md:col-span-8 lg:col-span-4 xl:col-span-4">
+          <!--card-->
+          <div
+            href="#"
+            class="bg-white dark:bg-gray-900 block max-w-lg p-2 border-2 border-gray-200 dark:border-gray-700 rounded-2xl shadow-xs hover:bg-neutral-secondary-medium"
+          >
+            <!--alert-->
+            <div th:replace="~{message :: messagebox}"></div>
+            <h5
+              class="text-gray-900 dark:text-white ml-2 mb-2 mt-2 text-2xl font-semibold tracking-tight text-heading leading-8"
+            >
+              Login Here
+            </h5>
+            <div class="text-body">
+              <div class="text-red-600 text-center" th:if="${param.error}">
+                Invalid username and password.
+              </div>
+              <div class="text-green-600 text-center" th:if="${param.logout}">
+                You have been logged out.
+              </div>
+              <!--form-->
+              <form
+                method="post"
+                th:action="@{'/authenticate'}"
+                class="ml-2 mr-2 mt-5"
+              >
+                <!--username field-->
+                <div class="mb-2">
+                  <label
+                    for="email"
+                    class="text-gray-900 dark:text-white block mb-2 text-sm font-medium text-heading"
+                    >Email</label
+                  >
+                  <input
+                    name="email"
+                    type="email"
+                    id="email"
+                    class="mb-3 bg-gray-50 border border-gray-300 text-black dark:border-gray-700 dark:bg-gray-800 dark:text-white text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-3 py-1.5 shadow-xs placeholder:text-body"
+                    placeholder="Enter your email"
+                    required
+                  />
+                  <!--
+                <p th:if="${#fields.hasErrors('email')}"
+                  th:errors="*{email}"
+                  class="text-red-600 px-1 py-2"
+                  ></p> 
+                  -->
+                </div>
+
+                <!--password field-->
+                <div class="mb-2">
+                  <label
+                    for="password"
+                    class="text-gray-900 dark:text-white block mb-2 text-sm font-medium text-heading"
+                    >New Password</label
+                  >
+                  <input
+                    name="password"
+                    type="password"
+                    id="password"
+                    class="mb-3 bg-gray-50 border border-gray-300 text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-3 py-1.5 shadow-xs placeholder:text-body"
+                    placeholder="Enter password"
+                    required
+                  />
+                  <!--
+                  <p th:if="${#fields.hasErrors('password')}"
+                  th:errors="*{password}"
+                  class="text-red-600 px-1 py-2"
+                  ></p> 
+                  -->
+                </div>
+
+                <!-- Buttons-->
+                <div class="mb-5 flex justify-center space-x-3">
+                  <button
+                    type="submit"
+                    class="mt-5 px-3 py-1 rounded bg-gray-800 text-white hover:bg-gray-500 dark:bg-blue-700 dark:hover:bg-blue-800"
+                  >
+                    Login
+                  </button>
+
+                  <button
+                    type="reset"
+                    class="mt-5 px-3 py-1 rounded bg-red-700 text-white hover:bg-red-800 dark:bg-orange-700 dark:hover:bg-red-800"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </form>
+
+              <!-- Google button -->
+              <div class="flex justify-center mt-5 mb-5">
+                <a
+                  th:href="@{/oauth2/authorization/google}"
+                  class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-gray-900 text-gray-700 dark:text-white border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                >
+                  <!-- logo -->
+
+                  <img
+                    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                    alt="Google"
+                    class="w-5 h-5"
+                  />
+
+                  <span class="font-medium text-sm">
+                    Continue with Google
+                  </span>
+                </a>
+              </div>
+
+              <!-- GitHub button -->
+              <div class="flex justify-center mt-4 mb-5">
+                <a
+                  th:href="@{/oauth2/authorization/github}"
+                  class="flex items-center gap-3 px-3 py-2 bg-black dark:bg-gray-900 text-white border border-gray-800 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-600 dark:hover:bg-gray-800 transition-colors duration-150"
+                >
+                  <!-- GitHub logo -->
+                  <img
+                    src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+                    alt="GitHub"
+                    class="w-5 h-5 invert"
+                  />
+
+                  <span class="font-medium text-sm">
+                    Continue with GitHub
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <th:block th:fragment="script"
+      ><script>
+        console.log("Login");
+      </script></th:block
+    >
+  </body>
+</html>

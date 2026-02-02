@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base::parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${loggedInUser.name+' | SCM'}">Profile Page</title>
+  </head>
+  <body>
+    <div id="content">
+      <!-- user is logged in : sidebar -->
+      <div th:if="${loggedInUser}">
+        <div th:replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <div
+        
+        style="height: 1000px"
+        class="sm:pl-[17rem] text-white text-5xl"
+      >
+        <h1>Dashboard page</h1>
+      </div>
+    </div>
+
+    <th:block th:fragment="script">
+      <script>
+        console.log("This profile page");
+      </script>
+    </th:block>
+  </body>
+</html>
